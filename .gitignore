@@ -2,6 +2,7 @@
 **/.ipynb_checkpoints/
 models/*.pkl
 models/*.joblib
+models/*.keras
 data/processed/*.csv
 !data/processed/telco_churn_cleaned.csv
 .DS_Store

@@ -1,40 +1,55 @@
 feature,coefficient
-cat__Contract_Month-to-month,1.9615336059596111
-num__TotalCharges,0.011311021208053938
-num__MonthlyCharges,0.0030629946559203253
-cat__PaymentMethod_Electronic check,-0.010657925596870479
-num__tenure,-0.013437160011599886
-cat__PaymentMethod_Bank transfer (automatic),-0.021230815547969507
-cat__InternetService_DSL,-0.03007709269018815
-cat__PaymentMethod_Mailed check,-0.03136755196391597
-cat__StreamingMovies_No,-0.03149861675330236
-cat__Partner_Yes,-0.03825326831273439
-cat__InternetService_No,-0.04005841325593598
-cat__OnlineBackup_Yes,-0.04132136855841991
-cat__TechSupport_No,-0.04276441200020919
-cat__SeniorCitizen_No,-0.04804926129624103
-cat__PaperlessBilling_Yes,-0.04832569692849845
-cat__PhoneService_No,-0.04982757266112333
-cat__OnlineSecurity_No,-0.05303297874346505
-cat__InternetService_Fiber optic,-0.05746909708134905
-cat__gender_Female,-0.05935464923707445
-cat__StreamingTV_No,-0.05940968683566056
-cat__MultipleLines_No,-0.061651831233744354
-cat__DeviceProtection_Yes,-0.06273656232911959
-cat__Dependents_No,-0.06289836341878909
-cat__PaymentMethod_Credit card (automatic),-0.06434830991871963
-cat__Dependents_Yes,-0.06470623960868016
-cat__DeviceProtection_No,-0.06486804069835347
-cat__MultipleLines_Yes,-0.0659527717937343
-cat__StreamingTV_Yes,-0.06819491619181003
-cat__gender_Male,-0.06824995379040712
-cat__OnlineSecurity_Yes,-0.07457162428400817
-cat__PhoneService_Yes,-0.07777703036635009
-cat__PaperlessBilling_No,-0.07927890609897285
-cat__SeniorCitizen_Yes,-0.07955534173123151
-cat__TechSupport_Yes,-0.08484019102726564
-cat__OnlineBackup_No,-0.08628323446904936
-cat__Partner_No,-0.08935133471473838
-cat__StreamingMovies_Yes,-0.09610598627417603
-cat__Contract_One year,-0.2529496696530874
-cat__Contract_Two year,-1.8361885393336805
+cat__Contract_Month-to-month,1.9537021987232197
+cat__Dependents_Missing,0.038860839870797824
+cat__SeniorCitizen_Missing,0.028856161573890517
+num__missingindicator_tenure,0.014392498458896483
+num__TotalCharges,0.00795874005436868
+cat__Partner_Yes,0.007038459388412733
+cat__gender_Missing,0.005420240280049821
+num__missingindicator_MonthlyCharges,0.0047337127738924165
+num__MonthlyCharges,0.004209768641022454
+cat__PaymentMethod_Electronic check,0.003200312721244357
+cat__TechSupport_No,-0.008337766672702496
+cat__StreamingTV_Missing,-0.009030643801122732
+num__tenure,-0.010644800350279178
+cat__PaymentMethod_Bank transfer (automatic),-0.014575223935514515
+num__missingindicator_TotalCharges,-0.017929262759693206
+cat__StreamingMovies_No,-0.018847667602790785
+cat__PaymentMethod_Mailed check,-0.02530616705186698
+cat__MultipleLines_Missing,-0.027123245571971655
+cat__OnlineBackup_Yes,-0.027494660751493233
+cat__OnlineSecurity_Missing,-0.031383609799852226
+cat__InternetService_DSL,-0.03712678131154606
+cat__Partner_No,-0.037674324022806356
+cat__StreamingMovies_Missing,-0.04585523681406375
+cat__DeviceProtection_No,-0.0469554312897079
+cat__DeviceProtection_Yes,-0.04783956912501068
+cat__OnlineSecurity_No,-0.04867598934564697
+cat__InternetService_No,-0.05043680216338263
+cat__OnlineBackup_Missing,-0.05215452977409345
+cat__PaymentMethod_Credit card (automatic),-0.05422612611307953
+cat__TechSupport_Yes,-0.05600255408671372
+cat__DeviceProtection_Missing,-0.05642868773787494
+cat__MultipleLines_No,-0.05869790142060521
+cat__PaperlessBilling_Yes,-0.06030650425038898
+cat__PaymentMethod_Missing,-0.06031648377338713
+cat__PhoneService_No,-0.062343447396882974
+cat__InternetService_Fiber optic,-0.06366010467766857
+cat__MultipleLines_Yes,-0.06540254116001827
+cat__StreamingTV_No,-0.0677815602087825
+cat__OnlineSecurity_Yes,-0.07116408900709849
+cat__OnlineBackup_No,-0.07157449762700684
+cat__gender_Female,-0.07434905470457397
+cat__StreamingTV_Yes,-0.07441148414268825
+cat__SeniorCitizen_No,-0.07528686050365903
+cat__gender_Male,-0.08229487372807177
+cat__StreamingMovies_Yes,-0.08652078373574534
+cat__TechSupport_Missing,-0.08688336739318017
+cat__PhoneService_Yes,-0.08888024075571728
+cat__PaperlessBilling_No,-0.09091718390220856
+cat__Dependents_Yes,-0.09138374409083266
+cat__Dependents_No,-0.0987007839325641
+cat__SeniorCitizen_Yes,-0.10479298922283214
+cat__Partner_Missing,-0.12058782351821928
+cat__Contract_One year,-0.262138552566354
+cat__Contract_Two year,-1.8427873343090646

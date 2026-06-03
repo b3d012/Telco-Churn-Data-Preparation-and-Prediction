@@ -32,14 +32,14 @@ def build_preprocessor(X: pd.DataFrame) -> ColumnTransformer:
 
     numeric_transformer = Pipeline(
         steps=[
-            ("imputer", SimpleImputer(strategy="median")),
+            ("imputer", SimpleImputer(strategy="median", add_indicator=True)),
             ("scaler", StandardScaler()),
         ]
     )
 
     categorical_transformer = Pipeline(
         steps=[
-            ("imputer", SimpleImputer(strategy="most_frequent")),
+            ("imputer", SimpleImputer(strategy="constant", fill_value="Missing")),
             ("onehot", OneHotEncoder(handle_unknown="ignore")),
         ]
     )

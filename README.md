@@ -85,9 +85,9 @@ All models were trained using a leakage-safe sklearn pipeline with train/test sp
 
 | Model | Accuracy | Precision | Recall | F1 | ROC AUC |
 |---|---:|---:|---:|---:|---:|
-| Logistic Regression | 0.7721 | 0.7013 | 0.8954 | 0.7866 | 0.7909 |
-| Gradient Boosting | 0.7721 | 0.7013 | 0.8953 | 0.7865 | 0.7879 |
-| Random Forest | 0.7530 | 0.6998 | 0.8288 | 0.7589 | 0.7881 |
+| Logistic Regression | 0.7721 | 0.7013 | 0.8954 | 0.7866 | 0.7921 |
+| Random Forest | 0.7582 | 0.6982 | 0.8529 | 0.7679 | 0.7906 |
+| Gradient Boosting | 0.7721 | 0.7013 | 0.8951 | 0.7864 | 0.7885 |
 
 Best model:
 - Logistic Regression
@@ -97,6 +97,24 @@ Saved model artifacts:
 - `models/random_forest.joblib`
 - `models/gradient_boosting.joblib`
 - `models/best_churn_model.joblib`
+
+## Optional Deep Learning Experiment
+This repository also includes an optional TensorFlow/Keras experiment for comparison purposes only.
+
+The experiment:
+- uses the same cleaned dataset and leakage-safe train/test split
+- applies similar preprocessing with median imputation, scaling, and missing categorical handling
+- trains a simple MLP with dropout and early stopping
+
+Saved deep learning outputs:
+- `reports/deep_learning_metrics.csv`
+- `visuals/deep_learning_training_curve.png`
+- `models/deep_learning_churn_model.keras`
+
+Deep learning result from the current run:
+- ROC AUC: 0.7909
+
+This did not beat the best sklearn pipeline, so Logistic Regression remains the recommended main model because it is both stronger on ROC-AUC in this run and easier to interpret.
 
 ## Model Interpretation
 The best model was logistic regression, which keeps the workflow interpretable for business stakeholders.
