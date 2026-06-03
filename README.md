@@ -1,44 +1,138 @@
 # Telco Churn Data Preparation and Prediction
 
 ## Project Summary
-This project is a recruiter-friendly end-to-end data science portfolio repository focused on telecom customer churn.
-It is designed to clean a messy raw dataset, audit data quality issues, perform exploratory and statistical analysis, and train interpretable churn prediction models.
+This project is an end-to-end telecom churn portfolio repository built to demonstrate professional data preparation, exploratory analysis, statistical testing, and interpretable churn modeling.
 
-The repository is structured to support a reproducible workflow from raw data to analysis outputs and model artifacts.
-Results will be generated after running the pipeline.
+The workflow starts with a messy raw customer file, cleans it into a modeling-ready dataset, explores churn behavior, tests key relationships statistically, and compares multiple sklearn models using a leakage-safe pipeline.
 
 ## Business Problem
-Telecom companies lose revenue when customers leave unexpectedly. The business goal is to identify churn risk early so the team can improve retention efforts, target interventions, and prioritize customers who may need support.
-
-This project aims to answer:
-- Which customer attributes are most associated with churn?
-- What data quality issues must be handled before modeling?
-- Which interpretable model performs well enough for business use?
+Telecom providers lose revenue when customers leave. The goal of this project is to identify churn risk early enough to prioritize retention outreach, improve customer experience, and focus attention on the customers most likely to leave.
 
 ## Dataset Description
-The project uses a telecom churn dataset stored locally at:
+The repository uses a local CSV stored at:
 
 `data/raw/telco_customer_data_v2.csv`
 
-The raw file is intentionally kept separate from processed outputs so the original data remains unchanged. The cleaning pipeline is expected to handle common issues such as missing values, inconsistent labels, messy categorical values, and feature leakage risks.
+Raw dataset shape:
+- 70,000 rows
+- 21 columns
+
+Main fields:
+- `customerID`
+- customer demographics and account attributes
+- service flags
+- billing information
+- `Churn`
+
+The raw file is intentionally messy and contains inconsistent labels, invalid numeric values, and a noisy target field.
 
 ## Main Technical Skills Shown
-- Python for data preparation and modeling
-- Pandas and NumPy for data wrangling
-- Matplotlib and Seaborn for visualization
-- SciPy and Statsmodels for statistical analysis
-- Scikit-learn for preprocessing, modeling, and evaluation
-- Joblib for saving reusable model artifacts
-- Notebook-based storytelling and reproducible reporting
+- Python data wrangling with pandas and NumPy
+- Visualization with matplotlib and seaborn
+- Statistical testing with SciPy
+- Machine learning with scikit-learn
+- Pipeline-based preprocessing with `ColumnTransformer`
+- Model persistence with joblib
+- Notebook-based reporting and portfolio presentation
+
+## Final Cleaning Results
+The cleaned modeling dataset is saved to:
+
+`data/processed/telco_churn_cleaned.csv`
+
+Final cleaned shape:
+- 69,946 rows
+- 22 columns
+
+Key cleaning issues found:
+- 54 rows removed because `Churn` was `Unknown`
+- 1,162 negative tenure values in the raw data
+- 575 tenure values above the valid 0 to 72 range
+- 857 `MonthlyCharges` values above 300
+- 4,474 `TotalCharges` conversion problems
+- 198 negative `TotalCharges` values
+- 834 extremely high `TotalCharges` values above the validity threshold
+
+## Important EDA Findings
+The exploratory analysis shows that churn is not evenly distributed across customer segments.
+
+Notable patterns:
+- Overall churn rate is about 46.89%
+- Month-to-month contracts have the highest churn rate at 69.81%
+- One-year contracts churn at 19.94%
+- Two-year contracts churn at 5.01%
+- The clearest churn pattern is contract length
+- Numeric differences between churned and retained customers are modest compared with the contract effect
+
+Saved charts:
+
+![Churn Distribution](visuals/churn_distribution.png)
+![Churn by Contract](visuals/churn_by_contract.png)
+![Churn by Tenure Group](visuals/churn_by_tenure_group.png)
+![Monthly Charges by Churn](visuals/monthly_charges_by_churn.png)
+
+## Statistical Test Summary
+Statistical testing was used to check whether churn is associated with key categorical and numeric variables.
+
+Summary:
+- `Contract` was the strongest statistically significant relationship with churn
+- Chi-square test for `Contract`: p-value < 1e-300
+- Other categorical features in the test set did not show strong statistical significance at the 0.05 level
+- Numeric comparisons for tenure, monthly charges, and total charges used Mann-Whitney U tests and were not strongly significant in this run
+
+## Model Comparison
+All models were trained using a leakage-safe sklearn pipeline with train/test split performed before fitting imputers, scalers, and encoders.
+
+| Model | Accuracy | Precision | Recall | F1 | ROC AUC |
+|---|---:|---:|---:|---:|---:|
+| Logistic Regression | 0.7721 | 0.7013 | 0.8954 | 0.7866 | 0.7907 |
+| Gradient Boosting | 0.7721 | 0.7013 | 0.8953 | 0.7865 | 0.7879 |
+| Random Forest | 0.7538 | 0.6999 | 0.8316 | 0.7601 | 0.7877 |
+
+Best model:
+- Logistic Regression
+
+Saved model artifacts:
+- `models/logistic_regression.joblib`
+- `models/random_forest.joblib`
+- `models/gradient_boosting.joblib`
+- `models/best_churn_model.joblib`
+
+## Model Interpretation
+The best model was logistic regression, which keeps the workflow interpretable for business stakeholders.
+
+Most important coefficient signals:
+- `Contract_Month-to-month` increased churn risk
+- `Contract_Two year` strongly reduced churn risk
+- `Contract_One year` also reduced churn risk
+- `MonthlyCharges` and `TotalCharges` had smaller positive effects
+
+Saved interpretation files:
+- `reports/model_interpretation.md`
+- `reports/logistic_regression_coefficients.csv`
+- `visuals/top_logistic_coefficients.png`
+
+Saved evaluation charts:
+
+![Confusion Matrix](visuals/confusion_matrix.png)
+![ROC Curve](visuals/roc_curve.png)
+![Precision Recall Curve](visuals/precision_recall_curve.png)
+
+## Business Recommendations
+- Prioritize retention campaigns for month-to-month customers
+- Encourage longer contract terms where appropriate
+- Focus early-life customers with low tenure and weak support engagement
+- Use churn scoring to support, not replace, human retention strategy
+- Review pricing or offer design for segments with higher churn sensitivity
 
 ## Planned Workflow
-1. Audit the raw dataset for data types, missing values, duplicates, and label quality
-2. Clean and standardize the data into a modeling-ready processed dataset
-3. Perform exploratory data analysis to understand churn patterns
-4. Run statistical analysis to test meaningful relationships
-5. Train interpretable churn prediction models
-6. Evaluate model performance and compare results
-7. Save outputs to `data/processed/`, `models/`, `reports/`, and `visuals/`
+1. Audit the raw dataset for quality issues
+2. Clean and standardize the data
+3. Perform exploratory analysis
+4. Run statistical significance tests
+5. Train interpretable churn models
+6. Compare model performance
+7. Save all outputs to the repository folders
 
 ## Repository Structure
 ```text
@@ -50,6 +144,7 @@ Telco-Churn-Data-Preparation-and-Prediction/
 │   ├── raw/
 │   │   └── telco_customer_data_v2.csv
 │   └── processed/
+│       └── telco_churn_cleaned.csv
 ├── src/
 │   ├── __init__.py
 │   ├── config.py
@@ -76,34 +171,35 @@ Telco-Churn-Data-Preparation-and-Prediction/
    ```bash
    pip install -r requirements.txt
    ```
-3. Open the notebooks in order, or run the scripts from `src/`
-4. Start with the data audit and cleaning workflow
-5. Use the cleaned data from `data/processed/` for analysis and modeling
-
-Example script execution:
-```bash
-python -m src.data_audit
-python -m src.clean_data
-python -m src.eda
-python -m src.statistical_analysis
-python -m src.train_model
-python -m src.evaluate_model
-```
+3. Run the pipeline in this order:
+   ```bash
+   python -m src.data_audit
+   python -m src.clean_data
+   python -m src.eda
+   python -m src.statistical_analysis
+   python -m src.train_model
+   python -m src.evaluate_model
+   ```
+4. Open the notebooks if you want a narrative walkthrough
 
 ## Expected Outputs
-- Cleaned datasets saved to `data/processed/`
-- EDA charts saved to `visuals/`
-- Statistical summaries saved to `reports/`
-- Trained model artifacts saved to `models/`
-- Evaluation results and comparison tables generated after running the pipeline
+- Audit summary CSV in `reports/`
+- Cleaned dataset in `data/processed/`
+- EDA summary CSV in `reports/`
+- Statistical test results in `reports/`
+- Model comparison metrics in `reports/`
+- Saved model artifacts in `models/`
+- Visualizations in `visuals/`
 
-## Data Cleaning and Target Leakage Notes
-- The raw dataset in `data/raw/` should remain unchanged
-- Cleaning steps should be reproducible and documented
-- Feature engineering must avoid using the target label or any post-churn information
-- Any columns that directly encode churn outcomes should be removed before training
-- Train/test splitting should happen after the cleaning process and before model fitting
-- All transformations used for modeling should be fit only on training data to avoid leakage
+## Notes on Data Cleaning and Target Leakage
+- The raw file in `data/raw/` is never overwritten
+- `Churn` is cleaned into a single binary target column called `ChurnBinary`
+- Rows with unknown churn labels are removed from modeling
+- `customerID` is excluded from all model features
+- `Churn` and `ChurnBinary` are both dropped from `X`
+- Train/test split happens before preprocessing is fit
+- Imputers, scalers, and encoders are fit only on the training set
+- One-hot encoding is applied only to predictor columns, not to the target
 
-## Next Steps
-The repository is scaffolded and ready for implementation. The next phase is to build the cleaning pipeline, exploratory notebooks, and interpretable churn models.
+## Notes
+Results in this README were generated by running the repository pipeline locally from the raw CSV included in the project.

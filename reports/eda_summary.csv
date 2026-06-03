@@ -1,0 +1,12 @@
+metric,value
+rows,69946.0
+churn_rate_pct,46.89
+avg_tenure,22.94
+avg_monthly_charges,49.05
+avg_total_charges,1182.69
+mean_tenure_not_churned,23.02
+mean_tenure_churned,22.86
+mean_monthly_not_churned,49.01
+mean_monthly_churned,49.09
+mean_total_not_churned,1180.26
+mean_total_churned,1185.43

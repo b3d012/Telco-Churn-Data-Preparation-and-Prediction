@@ -1,0 +1,11 @@
+test_type,variable,statistic,p_value,dof,method,median_churned,median_not_churned,mean_churned,mean_not_churned
+chi_square,Contract,22767.76327142887,0.0,2.0,Chi-square test of independence,,,,
+chi_square,PaymentMethod,3.4299569990469942,0.3299607284795285,3.0,Chi-square test of independence,,,,
+chi_square,TechSupport,1.1214680555255683,0.28960256311384136,1.0,Chi-square test of independence,,,,
+chi_square,OnlineSecurity,3.2999876305415725,0.06928040491975977,1.0,Chi-square test of independence,,,,
+chi_square,InternetService,1.464394671756582,0.48085123672151464,2.0,Chi-square test of independence,,,,
+chi_square,PaperlessBilling,0.15152743832695553,0.6970799362662841,1.0,Chi-square test of independence,,,,
+chi_square,SeniorCitizen,1.1737423105878864,0.27863362863596897,1.0,Chi-square test of independence,,,,
+numeric_comparison,tenure,566570679.5,0.21376875160002873,,Mann-Whitney U,20.0,20.0,22.855664900328033,23.018391764051195
+numeric_comparison,MonthlyCharges,588223137.5,0.8399923554569769,,Mann-Whitney U,40.91,40.86,49.090311102831585,49.01040801227599
+numeric_comparison,TotalCharges,514600952.0,0.27062782590666734,,Mann-Whitney U,807.44,814.245,1185.433192832821,1180.2574143174643

@@ -1,0 +1,9 @@
+metric,value
+rows_before,70000
+rows_after,69946
+rows_removed,54
+duplicates_dropped,0
+target_unknown_removed,54
+tenure_missing_after_cleaning,2302
+monthly_charges_missing_after_cleaning,1244
+total_charges_missing_after_cleaning,5501
