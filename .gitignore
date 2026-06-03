@@ -3,6 +3,7 @@
 models/*.pkl
 models/*.joblib
 data/processed/*.csv
+!data/processed/telco_churn_cleaned.csv
 .DS_Store
 .env
 .venv/

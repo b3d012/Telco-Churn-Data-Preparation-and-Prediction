@@ -85,9 +85,9 @@ All models were trained using a leakage-safe sklearn pipeline with train/test sp
 
 | Model | Accuracy | Precision | Recall | F1 | ROC AUC |
 |---|---:|---:|---:|---:|---:|
-| Logistic Regression | 0.7721 | 0.7013 | 0.8954 | 0.7866 | 0.7907 |
+| Logistic Regression | 0.7721 | 0.7013 | 0.8954 | 0.7866 | 0.7909 |
 | Gradient Boosting | 0.7721 | 0.7013 | 0.8953 | 0.7865 | 0.7879 |
-| Random Forest | 0.7538 | 0.6999 | 0.8316 | 0.7601 | 0.7877 |
+| Random Forest | 0.7530 | 0.6998 | 0.8288 | 0.7589 | 0.7881 |
 
 Best model:
 - Logistic Regression

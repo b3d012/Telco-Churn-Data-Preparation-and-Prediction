@@ -133,6 +133,28 @@ def clean_numeric_columns(df: pd.DataFrame) -> pd.DataFrame:
     return result
 
 
+def enforce_service_consistency(df: pd.DataFrame) -> pd.DataFrame:
+    """Resolve logical inconsistencies between service flags."""
+    result = df.copy()
+
+    internet_mask = result["InternetService"].eq("No")
+    internet_addon_columns = [
+        "OnlineSecurity",
+        "OnlineBackup",
+        "DeviceProtection",
+        "TechSupport",
+        "StreamingTV",
+        "StreamingMovies",
+    ]
+    result.loc[internet_mask, internet_addon_columns] = "No"
+
+    phone_mask = result["PhoneService"].eq("No")
+    result.loc[phone_mask, "MultipleLines"] = "No"
+
+    result["Churn"] = result["ChurnBinary"].map({1: "Yes", 0: "No"})
+    return result
+
+
 def apply_cleaning_rules(df: pd.DataFrame) -> tuple[pd.DataFrame, int]:
     """Apply all cleaning rules and return a cleaned dataset."""
     result = standardize_text_columns(df)
@@ -144,6 +166,7 @@ def apply_cleaning_rules(df: pd.DataFrame) -> tuple[pd.DataFrame, int]:
     result["PaymentMethod"] = clean_payment_method(result["PaymentMethod"])
     result["ChurnBinary"] = clean_churn_target(result["Churn"])
     result = clean_numeric_columns(result)
+    result = enforce_service_consistency(result)
     result = result.dropna(subset=["ChurnBinary"]).copy()
     result["ChurnBinary"] = result["ChurnBinary"].astype("int64")
     before_duplicates = len(result)
@@ -154,11 +177,35 @@ def apply_cleaning_rules(df: pd.DataFrame) -> tuple[pd.DataFrame, int]:
 
 def build_cleaning_summary(before: pd.DataFrame, after: pd.DataFrame, duplicates_dropped: int) -> pd.DataFrame:
     """Create a compact summary of the cleaning impact."""
+    internet_addon_columns = [
+        "OnlineSecurity",
+        "OnlineBackup",
+        "DeviceProtection",
+        "TechSupport",
+        "StreamingTV",
+        "StreamingMovies",
+    ]
+    remaining_invalid_tenure = int(after["tenure"].notna().astype(bool).sum() - after["tenure"].between(0, 72, inclusive="both").sum())
+    remaining_invalid_monthly = int(after["MonthlyCharges"].notna().astype(bool).sum() - after["MonthlyCharges"].between(0, 300, inclusive="right").sum())
+    remaining_invalid_total = int(after["TotalCharges"].notna().astype(bool).sum() - after["TotalCharges"].between(0, 21600, inclusive="both").sum())
+    internet_inconsistency = int(
+        after.loc[after["InternetService"].eq("No"), internet_addon_columns].eq("Yes").sum().sum()
+    )
+    phone_inconsistency = int(
+        after.loc[after["PhoneService"].eq("No"), "MultipleLines"].eq("Yes").sum()
+    )
     rows = [
         {"metric": "rows_before", "value": len(before)},
         {"metric": "rows_after", "value": len(after)},
         {"metric": "rows_removed", "value": len(before) - len(after)},
         {"metric": "duplicates_dropped", "value": duplicates_dropped},
+        {"metric": "remaining_exact_duplicates", "value": int(after.duplicated().sum())},
+        {"metric": "remaining_duplicate_customer_ids", "value": int(after["customerID"].duplicated().sum())},
+        {"metric": "remaining_invalid_tenure", "value": remaining_invalid_tenure},
+        {"metric": "remaining_invalid_monthly_charges", "value": remaining_invalid_monthly},
+        {"metric": "remaining_invalid_total_charges", "value": remaining_invalid_total},
+        {"metric": "internet_service_no_but_internet_addon_yes", "value": internet_inconsistency},
+        {"metric": "phone_service_no_but_multiple_lines_yes", "value": phone_inconsistency},
         {
             "metric": "target_unknown_removed",
             "value": int(clean_churn_target(before["Churn"]).isna().sum()),

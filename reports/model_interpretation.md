@@ -8,7 +8,7 @@ Best model: **Logistic Regression**
 - precision: 0.7013
 - recall: 0.8954
 - f1: 0.7866
-- roc_auc: 0.7907
+- roc_auc: 0.7909
 
 ## Key takeaways
 
