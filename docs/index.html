@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Telco Churn Data Preparation and Prediction | Abdullah Al Wazzan</title>
+  <meta name="description" content="Recruiter-facing case study for a leakage-safe telecom churn prediction project with real data cleaning, EDA, statistical testing, interpretable sklearn models, and an optional deep learning baseline." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-glow bg-glow-one"></div>
+  <div class="bg-glow bg-glow-two"></div>
+  <div class="bg-grid"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Telco Churn project home">
+      <span class="brand-mark">TC</span>
+      <span class="brand-text">
+        <strong>Telco Churn</strong>
+        <small>Portfolio Case Study</small>
+      </span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span class="sr-only">Toggle navigation</span>
+    </button>
+    <nav id="site-nav" class="nav">
+      <a href="#problem">Problem</a>
+      <a href="#data-quality">Data Quality</a>
+      <a href="#cleaning">Cleaning</a>
+      <a href="#eda">EDA</a>
+      <a href="#stats">Statistics</a>
+      <a href="#models">Models</a>
+      <a href="#dl">Deep Learning</a>
+      <a href="#evidence">Evidence</a>
+      <a href="#reproducibility">Reproducibility</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero section reveal">
+      <div class="hero-copy glass">
+        <p class="eyebrow">AI &amp; Data Science Portfolio Case Study</p>
+        <h1>Telco churn prediction built on a leakage-safe data preparation pipeline.</h1>
+        <p class="subtitle">
+          This project cleans messy telecom customer data, performs exploratory data analysis and statistical testing, compares sklearn models, and includes an optional deep learning baseline for honest comparison.
+        </p>
+        <div class="button-row">
+          <a class="button primary" href="https://github.com/b3d012/Telco-Churn-Data-Preparation-and-Prediction" target="_blank" rel="noreferrer">View GitHub Repo</a>
+          <a class="button secondary" href="https://b3d012.github.io/" target="_blank" rel="noreferrer">Back to Portfolio</a>
+        </div>
+        <div class="chip-row">
+          <span class="chip">Data Cleaning</span>
+          <span class="chip">Statistical Analysis</span>
+          <span class="chip">Sklearn Pipelines</span>
+          <span class="chip">Churn Prediction</span>
+          <span class="chip">Optional Deep Learning</span>
+        </div>
+      </div>
+      <aside class="hero-stats glass reveal">
+        <h2>Project snapshot</h2>
+        <div class="stats-grid">
+          <div class="stat-card"><span class="stat-value">70,000</span><span class="stat-label">raw rows</span></div>
+          <div class="stat-card"><span class="stat-value">69,946</span><span class="stat-label">cleaned rows</span></div>
+          <div class="stat-card"><span class="stat-value">0</span><span class="stat-label">duplicates remaining</span></div>
+          <div class="stat-card"><span class="stat-value">0</span><span class="stat-label">invalid numeric values remaining</span></div>
+          <div class="stat-card"><span class="stat-value">Logistic Regression</span><span class="stat-label">best model</span></div>
+          <div class="stat-card"><span class="stat-value">0.7921</span><span class="stat-label">best ROC-AUC</span></div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="problem" class="section reveal">
+      <div class="section-heading">
+        <p class="section-kicker">01. Problem</p>
+        <h2>Why this project matters</h2>
+      </div>
+      <div class="glass panel">
+        <p>
+          Telecom companies lose revenue when customers leave. This project identifies churn-risk signals using a clean and reproducible data workflow, with the goal of helping retention teams focus on the customers most likely to churn.
+        </p>
+      </div>
+    </section>
+
+    <section id="data-quality" class="section reveal">
+      <div class="section-heading">
+        <p class="section-kicker">02. Dataset and Data Quality</p>
+        <h2>Raw data was messy, so the pipeline validates and standardizes it before modeling.</h2>
+      </div>
+      <div class="card-grid four-up">
+        <article class="info-card glass"><span class="info-label">Raw dataset</span><strong>70,000 rows, 21 columns</strong></article>
+        <article class="info-card glass"><span class="info-label">Cleaned dataset</span><strong>69,946 rows, 22 columns</strong></article>
+        <article class="info-card glass"><span class="info-label">Removed</span><strong>54 unknown churn rows</strong></article>
+        <article class="info-card glass"><span class="info-label">Remaining duplicate customer IDs</span><strong>0</strong></article>
+        <article class="info-card glass"><span class="info-label">Remaining exact duplicates</span><strong>0</strong></article>
+        <article class="info-card glass"><span class="info-label">Remaining invalid tenure</span><strong>0</strong></article>
+        <article class="info-card glass"><span class="info-label">Remaining invalid MonthlyCharges</span><strong>0</strong></article>
+        <article class="info-card glass"><span class="info-label">Remaining invalid TotalCharges</span><strong>0</strong></article>
+        <article class="info-card glass"><span class="info-label">Service logic inconsistencies</span><strong>0</strong></article>
+      </div>
+      <div class="glass panel">
+        <p>
+          Invalid numeric values are converted to missing values and handled inside leakage-safe sklearn pipelines, not filled globally before splitting. This keeps the evaluation honest and prevents information from leaking into the test set.
+        </p>
+      </div>
+    </section>
+
+    <section id="cleaning" class="section reveal">
+      <div class="section-heading">
+        <p class="section-kicker">03. Cleaning Pipeline</p>
+        <h2>A reproducible workflow from raw CSV to model-ready data.</h2>
+      </div>
+      <div class="workflow glass">
+        <div class="workflow-step">Raw CSV</div>
+        <div class="workflow-arrow">→</div>
+        <div class="workflow-step">Data audit</div>
+        <div class="workflow-arrow">→</div>
+        <div class="workflow-step">Text standardization</div>
+        <div class="workflow-arrow">→</div>
+        <div class="workflow-step">Numeric validation</div>
+        <div class="workflow-arrow">→</div>
+        <div class="workflow-step">Service consistency checks</div>
+        <div class="workflow-arrow">→</div>
+        <div class="workflow-step">ChurnBinary target</div>
+        <div class="workflow-arrow">→</div>
+        <div class="workflow-step">Leakage-safe modeling pipeline</div>
+      </div>
+      <div class="card-grid six-up">
+        <article class="feature-card glass">Standardized messy category labels</article>
+        <article class="feature-card glass">Fixed service logic inconsistencies</article>
+        <article class="feature-card glass">Converted TotalCharges to numeric</article>
+        <article class="feature-card glass">Removed unknown churn target rows</article>
+        <article class="feature-card glass">Preserved missingness for pipeline imputation</article>
+        <article class="feature-card glass">Avoided target leakage</article>
+      </div>
+    </section>
+
+    <section id="eda" class="section reveal">
+      <div class="section-heading">
+        <p class="section-kicker">04. EDA Findings</p>
+        <h2>Contract length dominates the visible churn pattern.</h2>
+      </div>
+      <div class="glass panel">
+        <ul class="bullet-list">
+          <li>Overall churn rate is about 46.89%.</li>
+          <li>Month-to-month contracts churn at 69.81%.</li>
+          <li>One-year contracts churn at 19.94%.</li>
+          <li>Two-year contracts churn at 5.01%.</li>
+          <li>Contract length is the strongest visible churn pattern in this run.</li>
+        </ul>
+      </div>
+      <div class="image-grid">
+        <figure class="figure-card glass reveal-image">
+          <button class="figure-trigger" type="button" data-full="assets/figures/churn_distribution.png" data-caption="Churn distribution from the cleaned dataset.">
+            <img loading="lazy" src="assets/figures/churn_distribution.png" alt="Churn distribution chart" />
+          </button>
+          <figcaption>Churn distribution</figcaption>
+        </figure>
+        <figure class="figure-card glass reveal-image">
+          <button class="figure-trigger" type="button" data-full="assets/figures/churn_by_contract.png" data-caption="Churn by contract type, showing the strongest pattern in the EDA.">
+            <img loading="lazy" src="assets/figures/churn_by_contract.png" alt="Churn by contract chart" />
+          </button>
+          <figcaption>Churn by contract</figcaption>
+        </figure>
+        <figure class="figure-card glass reveal-image">
+          <button class="figure-trigger" type="button" data-full="assets/figures/churn_by_tenure_group.png" data-caption="Churn by tenure group.">
+            <img loading="lazy" src="assets/figures/churn_by_tenure_group.png" alt="Churn by tenure group chart" />
+          </button>
+          <figcaption>Churn by tenure group</figcaption>
+        </figure>
+        <figure class="figure-card glass reveal-image">
+          <button class="figure-trigger" type="button" data-full="assets/figures/monthly_charges_by_churn.png" data-caption="Monthly charges by churn status.">
+            <img loading="lazy" src="assets/figures/monthly_charges_by_churn.png" alt="Monthly charges by churn box plot" />
+          </button>
+          <figcaption>Monthly charges by churn</figcaption>
+        </figure>
+        <figure class="figure-card glass reveal-image">
+          <button class="figure-trigger" type="button" data-full="assets/figures/churn_by_payment_method.png" data-caption="Churn by payment method.">
+            <img loading="lazy" src="assets/figures/churn_by_payment_method.png" alt="Churn by payment method chart" />
+          </button>
+          <figcaption>Churn by payment method</figcaption>
+        </figure>
+        <figure class="figure-card glass reveal-image">
+          <button class="figure-trigger" type="button" data-full="assets/figures/churn_by_tech_support.png" data-caption="Churn by tech support status.">
+            <img loading="lazy" src="assets/figures/churn_by_tech_support.png" alt="Churn by tech support chart" />
+          </button>
+          <figcaption>Churn by tech support</figcaption>
+        </figure>
+        <figure class="figure-card glass reveal-image">
+          <button class="figure-trigger" type="button" data-full="assets/figures/churn_by_online_security.png" data-caption="Churn by online security status.">
+            <img loading="lazy" src="assets/figures/churn_by_online_security.png" alt="Churn by online security chart" />
+          </button>
+          <figcaption>Churn by online security</figcaption>
+        </figure>
+        <figure class="figure-card glass reveal-image">
+          <button class="figure-trigger" type="button" data-full="assets/figures/correlation_heatmap_numeric.png" data-caption="Correlation heatmap for numeric variables in the cleaned dataset.">
+            <img loading="lazy" src="assets/figures/correlation_heatmap_numeric.png" alt="Numeric correlation heatmap" />
+          </button>
+          <figcaption>Numeric correlation heatmap</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="stats" class="section reveal">
+      <div class="section-heading">
+        <p class="section-kicker">05. Statistical Testing</p>
+        <h2>Contract was the strongest statistically significant relationship with churn.</h2>
+      </div>
+      <div class="glass panel">
+        <ul class="bullet-list">
+          <li>Contract chi-square p-value was less than 1e-300.</li>
+          <li>Numeric comparisons used Mann-Whitney U tests.</li>
+          <li>Numeric differences were less dominant than contract effects in this run.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="models" class="section reveal">
+      <div class="section-heading">
+        <p class="section-kicker">06. Model Comparison</p>
+        <h2>Logistic Regression remains the recommended model.</h2>
+      </div>
+      <div class="table-wrap glass">
+        <table>
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>Accuracy</th>
+              <th>Precision</th>
+              <th>Recall</th>
+              <th>F1</th>
+              <th>ROC-AUC</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Logistic Regression</td>
+              <td>0.7721</td>
+              <td>0.7013</td>
+              <td>0.8954</td>
+              <td>0.7866</td>
+              <td>0.7921</td>
+            </tr>
+            <tr>
+              <td>Random Forest</td>
+              <td>0.7582</td>
+              <td>0.6982</td>
+              <td>0.8529</td>
+              <td>0.7679</td>
+              <td>0.7906</td>
+            </tr>
+            <tr>
+              <td>Gradient Boosting</td>
+              <td>0.7721</td>
+              <td>0.7013</td>
+              <td>0.8951</td>
+              <td>0.7864</td>
+              <td>0.7885</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="glass panel">
+        <p>
+          Logistic Regression remains the recommended model because it had the best ROC-AUC in this run and is easier to interpret for business stakeholders.
+        </p>
+      </div>
+    </section>
+
+    <section id="dl" class="section reveal">
+      <div class="section-heading">
+        <p class="section-kicker">07. Optional Deep Learning Experiment</p>
+        <h2>An experiment for comparison, not the main recommendation.</h2>
+      </div>
+      <div class="glass panel">
+        <p>
+          The optional MLP neural network reached a ROC-AUC of 0.7909. It did not beat Logistic Regression, so it remains an experimental comparison rather than the primary model.
+        </p>
+      </div>
+      <div class="card-grid two-up">
+        <article class="info-card glass"><span class="info-label">Model</span><strong>MLP neural network</strong></article>
+        <article class="info-card glass"><span class="info-label">ROC-AUC</span><strong>0.7909</strong></article>
+      </div>
+      <figure class="figure-card glass reveal-image single-figure">
+        <button class="figure-trigger" type="button" data-full="assets/figures/deep_learning_training_curve.png" data-caption="Optional deep learning training curve with early stopping.">
+          <img loading="lazy" src="assets/figures/deep_learning_training_curve.png" alt="Deep learning training curve" />
+        </button>
+        <figcaption>Deep learning training curve</figcaption>
+      </figure>
+    </section>
+
+    <section id="evidence" class="section reveal">
+      <div class="section-heading">
+        <p class="section-kicker">08. Evaluation Evidence</p>
+        <h2>Model behavior is supported with test-set visuals and coefficient inspection.</h2>
+      </div>
+      <div class="image-grid">
+        <figure class="figure-card glass reveal-image">
+          <button class="figure-trigger" type="button" data-full="assets/figures/confusion_matrix.png" data-caption="Confusion matrix for the best sklearn model on the held-out test set.">
+            <img loading="lazy" src="assets/figures/confusion_matrix.png" alt="Confusion matrix" />
+          </button>
+          <figcaption>Confusion matrix</figcaption>
+        </figure>
+        <figure class="figure-card glass reveal-image">
+          <button class="figure-trigger" type="button" data-full="assets/figures/roc_curve.png" data-caption="ROC curve for the best sklearn model.">
+            <img loading="lazy" src="assets/figures/roc_curve.png" alt="ROC curve" />
+          </button>
+          <figcaption>ROC curve</figcaption>
+        </figure>
+        <figure class="figure-card glass reveal-image">
+          <button class="figure-trigger" type="button" data-full="assets/figures/precision_recall_curve.png" data-caption="Precision-recall curve for the best sklearn model.">
+            <img loading="lazy" src="assets/figures/precision_recall_curve.png" alt="Precision recall curve" />
+          </button>
+          <figcaption>Precision-recall curve</figcaption>
+        </figure>
+        <figure class="figure-card glass reveal-image">
+          <button class="figure-trigger" type="button" data-full="assets/figures/top_logistic_coefficients.png" data-caption="Top logistic regression coefficients from the interpreted pipeline.">
+            <img loading="lazy" src="assets/figures/top_logistic_coefficients.png" alt="Top logistic coefficients" />
+          </button>
+          <figcaption>Top logistic coefficients</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <div class="section-heading">
+        <p class="section-kicker">09. Technical Skills Demonstrated</p>
+        <h2>Tools and methods used across the project.</h2>
+      </div>
+      <div class="chip-grid">
+        <span class="chip">Python</span>
+        <span class="chip">pandas</span>
+        <span class="chip">NumPy</span>
+        <span class="chip">matplotlib</span>
+        <span class="chip">seaborn</span>
+        <span class="chip">SciPy</span>
+        <span class="chip">scikit-learn</span>
+        <span class="chip">TensorFlow/Keras optional</span>
+        <span class="chip">Data cleaning</span>
+        <span class="chip">Data validation</span>
+        <span class="chip">Statistical testing</span>
+        <span class="chip">Leakage-safe preprocessing</span>
+        <span class="chip">ColumnTransformer</span>
+        <span class="chip">Logistic regression</span>
+        <span class="chip">Random forest</span>
+        <span class="chip">Gradient boosting</span>
+        <span class="chip">Model evaluation</span>
+        <span class="chip">GitHub Pages</span>
+      </div>
+    </section>
+
+    <section id="reproducibility" class="section reveal">
+      <div class="section-heading">
+        <p class="section-kicker">10. Reproducibility</p>
+        <h2>Everything can be recreated locally from the raw CSV.</h2>
+      </div>
+      <div class="glass panel">
+        <pre><code>pip install -r requirements.txt
+
+python -m src.data_audit
+python -m src.clean_data
+python -m src.eda
+python -m src.statistical_analysis
+python -m src.train_model
+python -m src.evaluate_model
+
+Optional:
+python -m src.train_deep_learning</code></pre>
+        <p>
+          Generated model files are ignored by Git by default and can be recreated locally.
+        </p>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <div class="section-heading">
+        <p class="section-kicker">11. Recruiter Summary</p>
+        <h2>A concise end-to-end data science workflow.</h2>
+      </div>
+      <div class="glass panel closing-panel">
+        <p>
+          This project demonstrates that I can turn messy real-world customer data into a clean, validated, statistically analyzed, and reproducible machine learning workflow. It highlights data preparation, leakage-safe modeling, interpretability, and honest model comparison.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Telco Churn Data Preparation and Prediction | Abdullah Al Wazzan</p>
+    <a href="#top">Back to top</a>
+  </footer>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="lightbox-backdrop" data-close="true"></div>
+    <figure class="lightbox-content" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption">
+      <button class="lightbox-close" type="button" aria-label="Close image modal">×</button>
+      <img id="lightbox-image" alt="" />
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
