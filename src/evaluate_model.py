@@ -156,7 +156,7 @@ def evaluate_model() -> dict[str, object]:
     print_section_header("MODEL EVALUATION")
 
     df = load_cleaned_dataset()
-    X_train, X_test, y_train, y_test = recreate_split(df)
+    _X_train, X_test, _y_train, y_test = recreate_split(df)
     best_model = joblib.load(MODELS_DIR / "best_churn_model.joblib")
     y_pred = best_model.predict(X_test)
     y_prob = best_model.predict_proba(X_test)[:, 1]

@@ -98,7 +98,6 @@ def train_models() -> pd.DataFrame:
         stratify=y,
     )
 
-    preprocessor = build_preprocessor(X_train)
     models = build_models()
     results: list[dict[str, object]] = []
     best_model_name = None
@@ -106,6 +105,7 @@ def train_models() -> pd.DataFrame:
     best_pipeline: Pipeline | None = None
 
     for model_name, estimator in models.items():
+        preprocessor = build_preprocessor(X_train)
         pipeline = Pipeline(
             steps=[
                 ("preprocessor", preprocessor),

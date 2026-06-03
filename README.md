@@ -1,4 +1,4 @@
-# Telco Churn Data Preparation and Prediction
+﻿# Telco Churn Data Preparation and Prediction
 
 ## Project Summary
 This project is an end-to-end telecom churn portfolio repository built to demonstrate professional data preparation, exploratory analysis, statistical testing, and interpretable churn modeling.
@@ -137,32 +137,32 @@ Saved evaluation charts:
 ## Repository Structure
 ```text
 Telco-Churn-Data-Preparation-and-Prediction/
-├── README.md
-├── requirements.txt
-├── .gitignore
-├── data/
-│   ├── raw/
-│   │   └── telco_customer_data_v2.csv
-│   └── processed/
-│       └── telco_churn_cleaned.csv
-├── src/
-│   ├── __init__.py
-│   ├── config.py
-│   ├── data_audit.py
-│   ├── clean_data.py
-│   ├── eda.py
-│   ├── statistical_analysis.py
-│   ├── train_model.py
-│   ├── evaluate_model.py
-│   └── utils.py
-├── notebooks/
-│   ├── 01_data_audit_and_cleaning.ipynb
-│   ├── 02_exploratory_data_analysis.ipynb
-│   ├── 03_statistical_analysis.ipynb
-│   └── 04_churn_modeling.ipynb
-├── visuals/
-├── reports/
-└── models/
+|-- README.md
+|-- requirements.txt
+|-- .gitignore
+|-- data/
+|   |-- raw/
+|   |   `-- telco_customer_data_v2.csv
+|   `-- processed/
+|       `-- telco_churn_cleaned.csv
+|-- src/
+|   |-- __init__.py
+|   |-- config.py
+|   |-- data_audit.py
+|   |-- clean_data.py
+|   |-- eda.py
+|   |-- statistical_analysis.py
+|   |-- train_model.py
+|   |-- evaluate_model.py
+|   `-- utils.py
+|-- notebooks/
+|   |-- 01_data_audit_and_cleaning.ipynb
+|   |-- 02_exploratory_data_analysis.ipynb
+|   |-- 03_statistical_analysis.ipynb
+|   `-- 04_churn_modeling.ipynb
+|-- visuals/
+|-- reports/
+`-- models/
 ```
 
 ## How to Run the Project
