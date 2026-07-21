@@ -5,12 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Telco Churn Data Preparation and Prediction | Abdullah Al Wazzan</title>
   <meta name="description" content="Recruiter-facing case study for a leakage-safe telecom churn prediction project with real data cleaning, EDA, statistical testing, interpretable sklearn models, and an optional deep learning baseline." />
+  <link rel="canonical" href="https://b3d012.github.io/Telco-Churn-Data-Preparation-and-Prediction/" />
+  <link rel="icon" href="https://b3d012.github.io/favicon.svg" type="image/svg+xml" />
+  <meta property="og:title" content="Telco Churn Data Preparation and Prediction | Abdullah Al Wazzan" />
+  <meta property="og:description" content="Leakage-safe data cleaning, EDA, statistical testing, and interpretable churn prediction." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://b3d012.github.io/Telco-Churn-Data-Preparation-and-Prediction/" />
+  <meta property="og:image" content="https://b3d012.github.io/Telco-Churn-Data-Preparation-and-Prediction/assets/figures/churn_by_contract.png" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://b3d012.github.io/shared/accessibility.css" />
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
+  <a class="skip-link" href="#top">Skip to main content</a>
   <div class="bg-glow bg-glow-one"></div>
   <div class="bg-glow bg-glow-two"></div>
   <div class="bg-grid"></div>
@@ -157,49 +168,49 @@
       <div class="image-grid">
         <figure class="figure-card glass reveal-image">
           <button class="figure-trigger" type="button" data-full="assets/figures/churn_distribution.png" data-caption="Churn distribution from the cleaned dataset.">
-            <img loading="lazy" src="assets/figures/churn_distribution.png" alt="Churn distribution chart" />
+            <img decoding="async" loading="lazy" src="assets/figures/churn_distribution.png" alt="Churn distribution chart" />
           </button>
           <figcaption>Churn distribution</figcaption>
         </figure>
         <figure class="figure-card glass reveal-image">
           <button class="figure-trigger" type="button" data-full="assets/figures/churn_by_contract.png" data-caption="Churn by contract type, showing the strongest pattern in the EDA.">
-            <img loading="lazy" src="assets/figures/churn_by_contract.png" alt="Churn by contract chart" />
+            <img decoding="async" loading="lazy" src="assets/figures/churn_by_contract.png" alt="Churn by contract chart" />
           </button>
           <figcaption>Churn by contract</figcaption>
         </figure>
         <figure class="figure-card glass reveal-image">
           <button class="figure-trigger" type="button" data-full="assets/figures/churn_by_tenure_group.png" data-caption="Churn by tenure group.">
-            <img loading="lazy" src="assets/figures/churn_by_tenure_group.png" alt="Churn by tenure group chart" />
+            <img decoding="async" loading="lazy" src="assets/figures/churn_by_tenure_group.png" alt="Churn by tenure group chart" />
           </button>
           <figcaption>Churn by tenure group</figcaption>
         </figure>
         <figure class="figure-card glass reveal-image">
           <button class="figure-trigger" type="button" data-full="assets/figures/monthly_charges_by_churn.png" data-caption="Monthly charges by churn status.">
-            <img loading="lazy" src="assets/figures/monthly_charges_by_churn.png" alt="Monthly charges by churn box plot" />
+            <img decoding="async" loading="lazy" src="assets/figures/monthly_charges_by_churn.png" alt="Monthly charges by churn box plot" />
           </button>
           <figcaption>Monthly charges by churn</figcaption>
         </figure>
         <figure class="figure-card glass reveal-image">
           <button class="figure-trigger" type="button" data-full="assets/figures/churn_by_payment_method.png" data-caption="Churn by payment method.">
-            <img loading="lazy" src="assets/figures/churn_by_payment_method.png" alt="Churn by payment method chart" />
+            <img decoding="async" loading="lazy" src="assets/figures/churn_by_payment_method.png" alt="Churn by payment method chart" />
           </button>
           <figcaption>Churn by payment method</figcaption>
         </figure>
         <figure class="figure-card glass reveal-image">
           <button class="figure-trigger" type="button" data-full="assets/figures/churn_by_tech_support.png" data-caption="Churn by tech support status.">
-            <img loading="lazy" src="assets/figures/churn_by_tech_support.png" alt="Churn by tech support chart" />
+            <img decoding="async" loading="lazy" src="assets/figures/churn_by_tech_support.png" alt="Churn by tech support chart" />
           </button>
           <figcaption>Churn by tech support</figcaption>
         </figure>
         <figure class="figure-card glass reveal-image">
           <button class="figure-trigger" type="button" data-full="assets/figures/churn_by_online_security.png" data-caption="Churn by online security status.">
-            <img loading="lazy" src="assets/figures/churn_by_online_security.png" alt="Churn by online security chart" />
+            <img decoding="async" loading="lazy" src="assets/figures/churn_by_online_security.png" alt="Churn by online security chart" />
           </button>
           <figcaption>Churn by online security</figcaption>
         </figure>
         <figure class="figure-card glass reveal-image">
           <button class="figure-trigger" type="button" data-full="assets/figures/correlation_heatmap_numeric.png" data-caption="Correlation heatmap for numeric variables in the cleaned dataset.">
-            <img loading="lazy" src="assets/figures/correlation_heatmap_numeric.png" alt="Numeric correlation heatmap" />
+            <img decoding="async" loading="lazy" src="assets/figures/correlation_heatmap_numeric.png" alt="Numeric correlation heatmap" />
           </button>
           <figcaption>Numeric correlation heatmap</figcaption>
         </figure>
@@ -288,7 +299,7 @@
       </div>
       <figure class="figure-card glass reveal-image single-figure">
         <button class="figure-trigger" type="button" data-full="assets/figures/deep_learning_training_curve.png" data-caption="Optional deep learning training curve with early stopping.">
-          <img loading="lazy" src="assets/figures/deep_learning_training_curve.png" alt="Deep learning training curve" />
+          <img decoding="async" loading="lazy" src="assets/figures/deep_learning_training_curve.png" alt="Deep learning training curve" />
         </button>
         <figcaption>Deep learning training curve</figcaption>
       </figure>
@@ -302,25 +313,25 @@
       <div class="image-grid">
         <figure class="figure-card glass reveal-image">
           <button class="figure-trigger" type="button" data-full="assets/figures/confusion_matrix.png" data-caption="Confusion matrix for the best sklearn model on the held-out test set.">
-            <img loading="lazy" src="assets/figures/confusion_matrix.png" alt="Confusion matrix" />
+            <img decoding="async" loading="lazy" src="assets/figures/confusion_matrix.png" alt="Confusion matrix" />
           </button>
           <figcaption>Confusion matrix</figcaption>
         </figure>
         <figure class="figure-card glass reveal-image">
           <button class="figure-trigger" type="button" data-full="assets/figures/roc_curve.png" data-caption="ROC curve for the best sklearn model.">
-            <img loading="lazy" src="assets/figures/roc_curve.png" alt="ROC curve" />
+            <img decoding="async" loading="lazy" src="assets/figures/roc_curve.png" alt="ROC curve" />
           </button>
           <figcaption>ROC curve</figcaption>
         </figure>
         <figure class="figure-card glass reveal-image">
           <button class="figure-trigger" type="button" data-full="assets/figures/precision_recall_curve.png" data-caption="Precision-recall curve for the best sklearn model.">
-            <img loading="lazy" src="assets/figures/precision_recall_curve.png" alt="Precision recall curve" />
+            <img decoding="async" loading="lazy" src="assets/figures/precision_recall_curve.png" alt="Precision recall curve" />
           </button>
           <figcaption>Precision-recall curve</figcaption>
         </figure>
         <figure class="figure-card glass reveal-image">
           <button class="figure-trigger" type="button" data-full="assets/figures/top_logistic_coefficients.png" data-caption="Top logistic regression coefficients from the interpreted pipeline.">
-            <img loading="lazy" src="assets/figures/top_logistic_coefficients.png" alt="Top logistic coefficients" />
+            <img decoding="async" loading="lazy" src="assets/figures/top_logistic_coefficients.png" alt="Top logistic coefficients" />
           </button>
           <figcaption>Top logistic coefficients</figcaption>
         </figure>
@@ -399,7 +410,7 @@ python -m src.train_deep_learning</code></pre>
     <div class="lightbox-backdrop" data-close="true"></div>
     <figure class="lightbox-content" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption">
       <button class="lightbox-close" type="button" aria-label="Close image modal">×</button>
-      <img id="lightbox-image" alt="" />
+      <img loading="lazy" decoding="async" id="lightbox-image" alt="" />
       <figcaption id="lightbox-caption"></figcaption>
     </figure>
   </div>
